@@ -1,0 +1,191 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	Plantilla modificada por Mónica Espinoza Vega.
+-->
+<html lang="es">
+	<head>
+		<title>Proyecto 2: Ventas e inventario por tienda | Mónica Espinoza</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo">Mónica Espinoza</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li><a href="index.html">Inicio</a></li>
+							<li><a href="Proyecto1.html">Proyecto 1</a></li>
+							<li class="active"><a href="Proyecto2.html">Proyecto 2</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="https://github.com/MonicaEV" class="icon brands fa-github" target="_blank"><span class="label">GitHub</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<section class="post">
+							<header class="major">
+								<span class="date">Proyecto 2 · 2026 · Power BI</span>
+								<h1>Ventas e inventario<br />
+								por tienda</h1>
+								<p>Modelo de constelación de hechos con ContosoRetailDW, 2007–2009</p>
+							</header>
+
+							<!-- Indicadores -->
+							<div class="table-wrapper">
+								<table class="alt">
+									<thead>
+										<tr>
+											<th>Ventas 2009</th>
+											<th>Utilidad bruta</th>
+											<th>Margen bruto</th>
+											<th>Variación vs 2008</th>
+											<th>Posición entre tiendas</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>USD 5,70 mill.</td>
+											<td>USD 3,22 mill.</td>
+											<td>56,40 %</td>
+											<td>−17,0 %</td>
+											<td>138 de 299</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+							<p><em>Resultados de Contoso Albany Store en 2009. El dashboard permite elegir cualquier tienda física y año.</em></p>
+
+							<div class="image main"><img src="images/proyecto2-ventas.png" alt="Dashboard: ventas por tienda en unidades y en dólares, Contoso Albany Store 2009" /></div>
+
+							<!-- 1 -->
+							<h2>1. Definición del problema, contexto y preguntas</h2>
+							<p>Contoso es una cadena minorista de electrónica con tiendas físicas en varios países. Para evaluar el desempeño de una tienda no basta con mirar cuánto vende: también hay que saber si está creciendo, cómo se compara con las demás tiendas y si tiene el inventario necesario para seguir vendiendo. Ventas e inventario son procesos distintos, con niveles de detalle diferentes, por lo que se analizan con un modelo de constelación de hechos.</p>
+							<blockquote><strong>Pregunta principal:</strong> ¿Cómo se comportaron las ventas de la tienda frente al año anterior y frente a las demás tiendas, en qué categorías se concentró la variación y cuáles productos tienen un inventario inferior al stock de seguridad?</blockquote>
+							<ol>
+								<li>¿Cuánto vende la tienda, en unidades y en dólares, y con qué margen?</li>
+								<li>¿Está creciendo frente al año anterior y frente a la tienda promedio?</li>
+								<li>¿En qué categorías se concentró el cambio en las ventas?</li>
+								<li>¿Qué productos y categorías están por debajo de su stock de seguridad?</li>
+							</ol>
+
+							<!-- 2 -->
+							<h2>2. Obtención de datos</h2>
+							<p>Se utilizó la base de datos de ejemplo <strong>ContosoRetailDW</strong> de Microsoft, con información de 2007 a 2009, y se conectó a Power BI Desktop. Se seleccionaron dos tablas de hechos que representan procesos complementarios:</p>
+							<div class="table-wrapper">
+								<table>
+									<thead>
+										<tr><th>Tabla de hechos</th><th>Qué registra</th><th>Campos principales</th></tr>
+									</thead>
+									<tbody>
+										<tr><td>FactSales</td><td>Ventas diarias por tienda y producto</td><td>SalesQuantity, SalesAmount, ReturnQuantity, DiscountAmount, TotalCost</td></tr>
+										<tr><td>FactInventory</td><td>Inventario semanal por tienda y producto</td><td>OnHandQuantity, OnOrderQuantity, SafetyStockQuantity, UnitCost</td></tr>
+									</tbody>
+								</table>
+							</div>
+
+							<!-- 3 -->
+							<h2>3. Diagnóstico y decisiones de análisis</h2>
+							<ul>
+								<li><strong>Solo tiendas físicas:</strong> DimStore incluye también tienda en línea, catálogo y revendedores, que venden mucho más que cualquier tienda física (la tienda en línea de Norteamérica vendió cerca de 25 veces lo de una tienda física). Incluirlos distorsionaría el ranking y el promedio, por lo que se filtró todo el informe a StoreType = Store.</li>
+								<li><strong>Inventario sin sumar semanas:</strong> cada registro de FactInventory es una foto de las existencias en una semana. Sumar semanas contaría varias veces las mismas unidades, por lo que se usa el último corte de inventario disponible en el período.</li>
+								<li><strong>Categorías sin inventario:</strong> algunas tiendas no registran inventario de ciertas categorías en algunos años, aunque sí tienen ventas. Se verificó que no es un error de las medidas, sino ausencia de datos en FactInventory.</li>
+								<li><strong>Año anterior:</strong> como no hay datos de 2006, la comparación con el año anterior solo está disponible para 2008 y 2009.</li>
+							</ul>
+
+							<!-- 4 -->
+							<h2>4. Modelado de datos</h2>
+							<p>Se construyó un <strong>modelo de constelación de hechos</strong>: <strong>FactSales</strong> y <strong>FactInventory</strong> comparten las dimensiones <strong>DimDate</strong>, <strong>DimProduct</strong>, <strong>DimStore</strong> y <strong>DimCurrency</strong>, lo que permite filtrar ventas e inventario con los mismos criterios. FactSales se relaciona además con <strong>DimChannel</strong> y <strong>DimPromotion</strong>. Los productos se organizan por categoría y subcategoría (DimProductCategory y DimProductSubcategory). Todas las relaciones son de uno a varios, desde las dimensiones hacia los hechos.</p>
+							<span class="image fit"><img src="images/proyecto2-modelo.png" alt="Modelo de constelación: FactSales y FactInventory con dimensiones compartidas" /></span>
+							<p>Las medidas DAX incluyen Ventas (USD), Utilidad bruta, Margen bruto, Ventas año anterior, Variación vs año anterior, Precio promedio, Ventas promedio por tienda, Posición entre tiendas, % de descuento, Inventario al último corte y Stock de seguridad al último corte.</p>
+
+							<!-- 5 -->
+							<h2>5. Visualización de datos</h2>
+							<p>El dashboard tiene cuatro páginas que van de lo general a lo específico, y cada una responde la pregunta que deja la anterior: cuánto vende la tienda, si está creciendo, dónde se concentró el cambio y si tiene el inventario necesario. Cada página sigue el patrón de lectura en Z: filtros de tienda y año arriba a la derecha (sincronizados entre páginas), indicadores arriba y detalle abajo. Los títulos son dinámicos: se escriben con medidas DAX que cuentan el hallazgo según la tienda y el año elegidos. El azul marca valores normales, el rojo alertas y el gris valores de referencia.</p>
+							<div class="image main"><img src="images/proyecto2-tendencia.png" alt="Dashboard: tendencia de ventas frente al año anterior y devoluciones por categoría" /></div>
+							<div class="image main"><img src="images/proyecto2-caida.png" alt="Dashboard: categorías donde cayeron las ventas" /></div>
+							<div class="image main"><img src="images/proyecto2-inventario.png" alt="Dashboard: inventario frente a stock de seguridad por producto y categoría" /></div>
+
+							<!-- 6 -->
+							<h2>6. Principales hallazgos</h2>
+							<ul class="alt">
+								<li><strong>Más unidades no significa más dinero.</strong> Los teléfonos celulares lideraron en unidades (9.663) pero quedaron quintos en ventas (USD 0,44 mill., unos USD 45 por unidad). Las computadoras vendieron 5.836 unidades y generaron USD 1,88 mill. (cerca de USD 322 por unidad).</li>
+								<li><strong>La caída fue sostenida, no de un solo mes.</strong> Las ventas bajaron 17,0 % frente a 2008 y los doce meses quedaron por debajo del mismo mes del año anterior. Albany vendió 12 % menos que la tienda promedio y ocupó el puesto 138 de 299.</li>
+								<li><strong>Dos categorías explican más del 90 % de la caída.</strong> De los USD 1,16 mill. perdidos, Home Appliances aportó USD 0,59 mill. (48 %) y Cameras and camcorders USD 0,52 mill. Computers fue la única categoría que creció.</li>
+								<li><strong>Bajó el precio promedio, no los descuentos.</strong> Las unidades cayeron solo 3,2 %, pero el precio promedio bajó 14,2 %, mientras el descuento se mantuvo en 1,4 %. Un cambio hacia productos más baratos (los celulares subieron 28,6 % en unidades) o en los precios de lista podría explicarlo.</li>
+								<li><strong>15 productos están bajo su stock de seguridad.</strong> Al 26 de diciembre de 2009 suman un faltante de 332 unidades; Contoso DVD Player M110 Silver tiene 31 unidades frente a 120 recomendadas. Las categorías que más cayeron sí tienen inventario de sobra, así que la caída no se debe a falta de producto.</li>
+							</ul>
+
+							<!-- 7 -->
+							<h2>7. Recomendaciones</h2>
+							<ul>
+								<li>Analizar la caída en Home Appliances y Cameras and camcorders revisando precios de lista, competencia y cambios en la demanda.</li>
+								<li>Revisar la calidad de Cameras and camcorders y Computers, que tienen las tasas de devolución más altas (0,87 %).</li>
+								<li>Priorizar la reposición de los productos bajo el stock de seguridad y configurar alertas cuando las existencias bajen de ese nivel.</li>
+								<li>Comparar surtido, precios y promociones de Albany con las tiendas de mejor desempeño.</li>
+								<li>Revisar periódicamente los niveles de stock de seguridad según la demanda y los tiempos de entrega.</li>
+							</ul>
+
+							<h2>Herramientas</h2>
+							<p>Power BI Desktop · Power Query · DAX · Modelado dimensional</p>
+
+							<h2>Archivos del proyecto</h2>
+							<ul class="actions">
+								<li><a href="proyecto2/Proyecto%202.%20Documento.pdf" class="button primary icon solid fa-file-pdf" target="_blank">Ver informe (PDF)</a></li>
+							</ul>
+
+							<ul class="actions">
+								<li><a href="index.html" class="button">Volver al inicio</a></li>
+							</ul>
+						</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section class="split contact">
+							<section class="alt">
+								<h3>Formación académica</h3>
+								<p>Bachiller en Economía Agrícola y Agronegocios<br />
+								Universidad de Costa Rica</p>
+							</section>
+							<section>
+								<h3>GitHub</h3>
+								<p><a href="https://github.com/MonicaEV" target="_blank">github.com/MonicaEV</a></p>
+							</section>
+						</section>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; Mónica Espinoza Vega</li><li>Diseño: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
