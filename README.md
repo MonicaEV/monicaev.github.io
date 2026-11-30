@@ -2,7 +2,8 @@
 
 **Mónica Espinoza Vega**
 
-Bachiller en Economía Agrícola y Agronegocios, Universidad de Costa Rica
+Bachiller en Economía Agrícola y Agronegocios, Universidad de Costa Rica  
+Estudiante de Licenciatura en Bioeconomía Aplicada a la Economía y Agronegocios, Universidad de Costa Rica
 
 Ver portafolio: https://monicaev.github.io
 
