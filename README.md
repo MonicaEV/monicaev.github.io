@@ -13,4 +13,4 @@ Ver portafolio: https://monicaev.github.io
 - **Proyecto 3: Rentabilidad, clientes y pronóstico de ventas (2019–2020).** Visualizaciones avanzadas con Python en Power BI: asociación con la utilidad, pruebas de significancia sobre la recompra y pronóstico con intervalo de confianza.
 
 ## Herramientas
-Power BI · Power Query · DAX · Python · Modelado dimensional · HTML/CSS · Diseño de la página basado en la plantilla Massively de HTML5 UP.
+SQL Server · Power BI · Power Query · DAX · Python · Modelado dimensional · HTML/CSS · Diseño de la página basado en la plantilla Massively de HTML5 UP.
