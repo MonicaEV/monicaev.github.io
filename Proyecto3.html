@@ -1,0 +1,193 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+	Plantilla modificada por Mónica Espinoza Vega.
+-->
+<html lang="es">
+	<head>
+		<title>Proyecto 3: Rentabilidad, clientes y pronóstico con Python | Mónica Espinoza</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<a href="index.html" class="logo">Mónica Espinoza</a>
+					</header>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li><a href="index.html">Inicio</a></li>
+							<li><a href="Proyecto1.html">Proyecto 1</a></li>
+							<li><a href="Proyecto2.html">Proyecto 2</a></li>
+							<li class="active"><a href="Proyecto3.html">Proyecto 3</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a href="https://github.com/MonicaEV" class="icon brands fa-github" target="_blank"><span class="label">GitHub</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+
+						<section class="post">
+							<header class="major">
+								<span class="date">Proyecto 3 · 2026 · Power BI + Python</span>
+								<h1>Rentabilidad, clientes<br />
+								y pronóstico de ventas</h1>
+								<p>Visualizaciones avanzadas con Python en Power BI, cadena minorista estadounidense 2019–2020</p>
+							</header>
+
+							<!-- Indicadores -->
+							<div class="table-wrapper">
+								<table class="alt">
+									<thead>
+										<tr>
+											<th>Ventas totales</th>
+											<th>Utilidad neta</th>
+											<th>Margen neto</th>
+											<th>Crecimiento 2020</th>
+											<th>Pronóstico ene–jun 2021</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>USD 1,34 mill.</td>
+											<td>USD 175,23 mil</td>
+											<td>13,05 %</td>
+											<td>+20,4 %</td>
+											<td>≈ USD 290 mil</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<div class="image main"><img src="images/proyecto3-resumen.png" alt="Dashboard: resumen ejecutivo de ventas y rentabilidad 2019–2020" /></div>
+
+							<!-- 1 -->
+							<h2>1. Definición del problema, contexto y preguntas</h2>
+							<p>Las herramientas nativas de Power BI no siempre ofrecen los gráficos o pruebas estadísticas que requiere un análisis más profundo. En este proyecto se integraron scripts de Python dentro de Power BI para analizar las ventas de una cadena minorista estadounidense. La idea central del análisis es que <strong>el negocio crece, pero no todo lo que se vende deja ganancia</strong>.</p>
+							<blockquote><strong>Preguntas de investigación:</strong></blockquote>
+							<ol>
+								<li>¿Qué variables presentan mayor correlación con el beneficio total?</li>
+								<li>¿Existen diferencias significativas en la satisfacción del cliente según la región o la categoría?</li>
+								<li>¿Cómo se comportan las ventas a lo largo del tiempo y qué tendencia se espera para los próximos meses?</li>
+							</ol>
+
+							<!-- 2 -->
+							<h2>2. Obtención de datos</h2>
+							<p>La base Superstore fue proporcionada por la profesora Melissa Gamboa con fines académicos y se importó a Power BI Desktop mediante Power Query. La hoja Orders contiene 5.899 líneas de venta, correspondientes a 3.002 pedidos y 773 clientes, entre el 2 de enero de 2019 y el 30 de diciembre de 2020. Cada fila representa un producto dentro de un pedido.</p>
+
+							<!-- 3 -->
+							<h2>3. Limpieza y transformación de datos (ETL)</h2>
+							<ul>
+								<li><strong>Fechas de envío con error de año:</strong> 42 registros (20 pedidos) tenían hasta −728 días entre pedido y envío. Eran pedidos del 25 al 30 de diciembre de 2020 con envío registrado en enero de 2019. Se corrigió sumando dos años, con lo que el envío quedó entre 0 y 8 días, igual que el resto de la base. La detección se conservó en una consulta de diagnóstico.</li>
+								<li><strong>Duplicados:</strong> se revisaron todas las columnas excepto Row ID, porque ese identificador impediría detectar filas repetidas. No se encontraron duplicados. Un Order ID repetido no es duplicado, porque un pedido puede tener varios productos.</li>
+								<li><strong>Valores atípicos:</strong> las utilidades extremas (de −USD 6.600 a USD 8.400 por línea) se conservaron, porque son operaciones reales y explican las pérdidas.</li>
+								<li><strong>Formatos y columnas:</strong> se corrigió el encabezado de Row ID, se asignó el tipo correcto a cada variable y se eliminó Country, porque todos los registros son de Estados Unidos.</li>
+								<li><strong>Hoja Returns:</strong> no se incorporó, porque sus pedidos son de 2015–2018 y no coinciden con ningún pedido de 2019–2020.</li>
+								<li><strong>Nuevas columnas y modelo:</strong> se crearon <em>Dias Envio</em> y <em>Precio Unitario</em>, una tabla Calendario relacionada con la fecha de pedido y una tabla Medidas con las medidas DAX.</li>
+							</ul>
+
+							<!-- 4 -->
+							<h2>4. Visualizaciones avanzadas con Python</h2>
+							<p>Se crearon cuatro visuales de Python con pandas, NumPy, Matplotlib, seaborn y SciPy. Cada uno recibe los datos filtrados del reporte, por lo que se actualiza al usar los filtros.</p>
+							<div class="table-wrapper">
+								<table>
+									<thead>
+										<tr><th>Gráfico</th><th>Pregunta</th><th>Método</th></tr>
+									</thead>
+									<tbody>
+										<tr><td>Mapa de calor y barras de asociación</td><td>P1</td><td>Correlación de Spearman y razón de correlación (η)</td></tr>
+										<tr><td>Dispersión por categoría con recta de regresión</td><td>P1</td><td>Regresión lineal y coeficiente de Pearson</td></tr>
+										<tr><td>Gráficos de violín y barras de recompra</td><td>P2</td><td>Kruskal-Wallis y chi-cuadrado</td></tr>
+										<tr><td>Serie de tiempo con pronóstico</td><td>P3</td><td>Tendencia lineal con índice estacional e intervalo de confianza del 95 %</td></tr>
+									</tbody>
+								</table>
+							</div>
+
+							<!-- 5 -->
+							<h2>5. Visualización de datos</h2>
+							<p>El dashboard tiene cuatro páginas que van de lo general a lo específico: un resumen ejecutivo (arriba) y una página para cada pregunta. Los títulos cuentan el hallazgo principal de cada gráfico y se mantiene el mismo código de color: azul marino para valores normales y rojo para pérdidas.</p>
+							<div class="image main"><img src="images/proyecto3-utilidad.png" alt="Dashboard: determinantes de la utilidad con mapa de calor y dispersión por categoría en Python" /></div>
+							<div class="image main"><img src="images/proyecto3-satisfaccion.png" alt="Dashboard: satisfacción del cliente con gráficos de violín y tasa de recompra en Python" /></div>
+							<div class="image main"><img src="images/proyecto3-pronostico.png" alt="Dashboard: tendencia y pronóstico de ventas con intervalo de confianza" /></div>
+
+							<!-- 6 -->
+							<h2>6. Principales hallazgos</h2>
+							<ul class="alt">
+								<li><strong>La utilidad depende más del producto que del lugar de venta.</strong> Las ventas (ρ = 0,51), el precio unitario (ρ = 0,45) y la subcategoría (η = 0,34) son lo que más se asocia con la utilidad. La región (η = 0,14), el segmento y el envío influyen poco. η mide cuánto cambia la utilidad de un grupo a otro: 0 es nada y 1 es total.</li>
+								<li><strong>Muebles concentra el problema de rentabilidad.</strong> Su margen es de solo 2,4 % y el 34 % de sus líneas tiene pérdidas. Mesas pierde USD 11.092, mientras que Copiadoras gana USD 42.775.</li>
+								<li><strong>El envío es igual en todo el país.</strong> Los días de envío promedian 3,9 y no cambian entre regiones (p = 0,69) ni categorías (p = 0,32). Solo depende del modo de envío.</li>
+								<li><strong>La recompra sí cambia según la región.</strong> El 89 % de los clientes compra más de una vez en total. Dentro de una misma región, la recompra va del 50 % en el Oeste al 30 % en el Sur (p &lt; 0,001), porque el 84 % de los clientes compra en más de una región.</li>
+								<li><strong>Las ventas crecen y son estacionales.</strong> Subieron 20,4 % en 2020. De septiembre a diciembre se vende cerca del 50 % del año. El pronóstico para enero–junio de 2021 es de unos USD 290 mil, 13 % más que el mismo semestre de 2020.</li>
+							</ul>
+
+							<!-- 7 -->
+							<h2>7. Recomendaciones</h2>
+							<ul>
+								<li>Revisar precios, costos y posibles descuentos en Mesas, Estanterías y Suministros, las subcategorías con pérdidas.</li>
+								<li>Impulsar Tecnología y Copiadoras, que tienen los mayores márgenes (18 % y 38 %).</li>
+								<li>Crear un programa de fidelización en la región Sur, que tiene la menor recompra.</li>
+								<li>Reforzar inventario y campañas de septiembre a diciembre, y aplicar promociones en enero y febrero.</li>
+								<li>Medir la satisfacción directamente con encuestas y registrar las devoluciones del mismo período.</li>
+							</ul>
+
+							<h2>Herramientas</h2>
+							<p>Power BI Desktop · Power Query · DAX · Python (pandas, NumPy, Matplotlib, seaborn, SciPy)</p>
+
+							<h2>Archivos del proyecto</h2>
+							<ul class="actions">
+								<li><a href="proyecto3/Proyecto%203.%20Documento.pdf" class="button primary icon solid fa-file-pdf" target="_blank">Ver informe (PDF)</a></li>
+								<li><a href="proyecto3/PBI%20Proyecto%203.pbix" class="button icon solid fa-download" download>Descargar Power BI</a></li>
+							</ul>
+
+							<ul class="actions">
+								<li><a href="index.html" class="button">Volver al inicio</a></li>
+							</ul>
+						</section>
+
+					</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section class="split contact">
+							<section class="alt">
+								<h3>Formación académica</h3>
+								<p>Bachiller en Economía Agrícola y Agronegocios<br />
+								Universidad de Costa Rica</p>
+							</section>
+							<section>
+								<h3>GitHub</h3>
+								<p><a href="https://github.com/MonicaEV" target="_blank">github.com/MonicaEV</a></p>
+							</section>
+						</section>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>&copy; Mónica Espinoza Vega</li><li>Diseño: <a href="https://html5up.net">HTML5 UP</a></li></ul>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
